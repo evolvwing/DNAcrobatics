@@ -2,22 +2,19 @@
 
 The Martin Lab at George Washington University. The website is plain HTML, CSS, and JavaScript. All files needed for GitHub Pages are in [docs](docs). There is no build step.
 
-## Preview and editing
+## Editing the website
 
 - Serve the docs folder locally using `python3 -m http.server 8000 --directory docs` and open [the local homepage](http://localhost:8000).
 - Each page has its original public filename. Edit [the homepage](docs/index.html), [team](docs/bionautes-988938.html), or [publications](docs/publications.html) directly. Follow the existing markup for additional publications, and add a year option for each new year.
 - Shared styles, navigation behavior, video player, photo viewer, and publication search live in [assets](docs/assets). The navigation and footer markup are repeated in the HTML files. Apply shared markup changes across pages.
 - Keep the paths under `docs/uploads` stable for visitors who follow a saved link to a paper, image, or video.
-- The GitHub Pages review site uses the main branch and the docs folder. Changes to this branch will deploy when Pages is enabled. Use a separate branch to propose updates for review.
+- GitHub Pages serves the docs folder on the main branch. Changes on main deploy automatically. Use a separate branch to propose updates for review.
 
-## Launch checklist
+## Domain and hosting
 
-The Weebly site is the production site during review. The preview uses noindex and retains the production domain in canonical tags.
+[www.dnacrobatics.com](https://www.dnacrobatics.com/) is the canonical address. GitHub Pages also handles the address without www. The domain registration and DNS are managed separately through Weebly. Keep the domain registration active, retain the GitHub and Google verification records, and preserve the CNAME file if updating the repository contents.
 
-1. Review current affiliations, recruitment, publications, and third-party media. Check the navigation, film links and PDFs.
-2. Verify domain ownership in GitHub, configure the custom domain in Pages, then change only the web DNS records. Preserve email and verification records.
-3. Verify both hostnames, the HTTPS certificate, and the existing page and PDF URLs. Remove the noindex meta tags when launching and check the sitemap.
-4. Keep domain registration active. Review the website plan separately once the cutover has been confirmed.
+The 14 original pages and 163 uploads retain their existing addresses. Three larger PDFs (68549.pdf, frizzled.pdf and qpad174__2_.pdf) have web-optimized copies in this repository. The original files are preserved in the separate January 2027 snapshot.
 
 ## Credits
 
