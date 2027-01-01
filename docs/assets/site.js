@@ -26,11 +26,18 @@
   const describe = ['Butterfly wing scales', 'Wing pattern boundary', 'Scale ridges under SEM', 'Fluorescence microscopy']
   const display = i => {
     current = (i + entries.length) % entries.length
-    const {url, alt, label} = entries[current]
+    const {url, alt, label, article} = entries[current]
     const img = q('img',light)
     img.src = url
     img.alt = alt
-    q('p',light).textContent = label
+    const caption = q('p',light)
+    caption.textContent = label
+    if (article) {
+      const link = document.createElement('a')
+      link.href = article
+      link.textContent = 'Read article ↗'
+      caption.append(' · ', link)
+    }
     q('.light-controls span',light).textContent = (current+1)+' / '+entries.length
   }
   const show = (items,i,title) => {
@@ -71,7 +78,7 @@
       e.preventDefault()
       show(gallery.map(el=>{
         const alt=q('img',el).alt
-        return {url:el.href,alt,label:q('span',el)?.textContent || alt}
+        return {url:el.href,alt,article:el.dataset.article,label:q('span',el)?.textContent || alt}
       }),i,'Photo viewer')
     }))
   }

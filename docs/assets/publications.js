@@ -3,6 +3,29 @@
     const root = document.querySelector('[data-publications]');
     if (!root) return;
 
+    const strip = document.getElementById('cover-strip');
+    const controls = document.querySelector('.cover-controls');
+    if (strip && controls) {
+      const [prev, next] = controls.querySelectorAll('button');
+      function syncControls() {
+        const end = strip.scrollWidth - strip.clientWidth;
+        controls.hidden = end <= 1;
+        prev.disabled = strip.scrollLeft <= 1;
+        next.disabled = strip.scrollLeft >= end - 1;
+      }
+      function step(direction) {
+        const [first, second] = strip.children;
+        const pitch = second.offsetLeft - first.offsetLeft;
+        const count = Math.max(1, Math.floor(strip.clientWidth / pitch));
+        strip.scrollBy({left: direction * count * pitch});
+      }
+      prev.addEventListener('click', () => step(-1));
+      next.addEventListener('click', () => step(1));
+      strip.addEventListener('scroll', syncControls, {passive: true});
+      window.addEventListener('resize', syncControls);
+      syncControls();
+    }
+
     const filters = root.querySelector('.pub-filter');
     const search = filters.querySelector('input');
     const year = filters.querySelector('select');
